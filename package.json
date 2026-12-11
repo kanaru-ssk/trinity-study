@@ -23,7 +23,7 @@
 		"@tailwindcss/typography": "^0.5.20",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^26.6.11",
-		"cf": "^1.0.0-rc.7",
+		"cf": "^1.0.0-rc.9",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^7.0.2",
 		"vite": "^8.3.8",
