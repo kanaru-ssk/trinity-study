@@ -1,17 +1,31 @@
 name: Preview
 
 on:
-  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
 
 permissions:
   contents: read
 
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
+  WORKER_NAME: trinity-study
+
 jobs:
-  preview:
+  deploy:
+    # Secrets are not passed to pull requests from forks or Dependabot.
+    if: >-
+      github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.2.0
@@ -19,4 +33,51 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
-      - run: npx cf previews deploy
+      - id: preview
+        name: Deploy preview
+        run: |
+          set -o pipefail
+          output="$(npx cf previews deploy --preview-name "$PREVIEW_NAME")"
+          printf '%s\n' "$output"
+          preview_url="$(printf '%s' "$output" | jq -er '.preview_urls[0]')"
+          echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Comment preview URL
+        run: |
+          gh pr comment "$PR_NUMBER" --edit-last --create-if-none --body "Preview: $PREVIEW_URL"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+
+  delete:
+    if: >-
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Delete preview
+        run: |
+          # A preview may not exist, e.g. when its deploy failed or was cancelled.
+          if npx cf previews delete "$PREVIEW_NAME" --worker "$WORKER_NAME" --force > "$RUNNER_TEMP/delete.log" 2>&1; then
+            cat "$RUNNER_TEMP/delete.log"
+          elif grep -qiE 'not found|404|10007' "$RUNNER_TEMP/delete.log"; then
+            cat "$RUNNER_TEMP/delete.log"
+            echo "Preview $PREVIEW_NAME does not exist"
+          else
+            cat "$RUNNER_TEMP/delete.log"
+            exit 1
+          fi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
