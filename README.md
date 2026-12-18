@@ -47,7 +47,7 @@ npm run update   # チャートデータを最新に更新
 
 ## データ
 
-チャートデータは `app/data/chart.csv` に保存しています。GitHub Actions（`.github/workflows/update-chart.yaml`）が毎月 `npm run update` で最新データを追記し、デプロイします。
+チャートデータは `app/data/chart.csv` に保存しています。GitHub Actions（`.github/workflows/update-chart.yaml`）が毎月 `npm run update` で最新データを追記した PR を作り、CI が通ると自動でマージ・デプロイされます。PR の作成には GitHub App を使います（`GITHUB_TOKEN` で作った PR では CI が自動で動かないため）。App に Contents と Pull requests の Read and write 権限を付けてこのリポジトリにインストールし、Variables に `APP_CLIENT_ID`、Secrets に `APP_PRIVATE_KEY` を設定してください。
 
 ACWI のチャートデータ : [End of day index data search](https://www.msci.com/end-of-day-data-search)
 
