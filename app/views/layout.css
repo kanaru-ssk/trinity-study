@@ -1,0 +1,18 @@
+@scope (.footer) {
+  :scope {
+    padding: 2rem;
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    text-align: center;
+  }
+  a {
+    margin-left: 0.25rem;
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  a:hover {
+    color: var(--primary-active);
+  }
+}
