@@ -14,42 +14,40 @@ MSCI ACWI を日本円建てで取崩すシミュレーションを掲載する�
 
 [trinity-study.kanaru.jp](https://trinity-study.kanaru.jp)
 
-## 技術スタック
+## application
 
-- [Hono](https://hono.dev/)（SSG）
-- [Cloudflare Workers](https://workers.cloudflare.com/)
-- [Vite](https://vite.dev/) / [Tailwind CSS](https://tailwindcss.com/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [GitHub Actions](https://github.com/features/actions)
+```
+app/
+├── index.ts          # all routes and middlewares
+├── handlers/
+├── schemas/          # zod schemas
+├── lib/
+├── data/chart.csv
+├── client/           # browser scripts
+└── views/
+    ├── layout.tsx
+    ├── global.css    # design tokens, element styles and @imports of all CSS
+    ├── components/
+    └── pages/
+```
 
-## 必要要件
+## development
 
-- Node.js v26.x
+Node.js v26.x
 
-## コマンド
-
-| コマンド            | 内容                       |
-| ------------------- | -------------------------- |
-| `npm run dev`       | 開発サーバーを起動         |
-| `npm run build`     | ビルドと SSG               |
-| `npm test`          | テスト                     |
-| `npm run lint`      | lint                       |
-| `npm run format`    | 整形                       |
-| `npm run typecheck` | 型チェック                 |
-| `npm run update`    | チャートデータを最新に更新 |
-
-## ルーティング
-
-`src/routes` 以下の `index.ts` / `index.tsx` がルートになります。HTTP メソッド名（`GET` など）でハンドラーを export し、`ssg = true` を export すると `npm run build` で静的 HTML に書き出します。
-
-| ファイル                      | パス           |
-| ----------------------------- | -------------- |
-| `routes/index.tsx`            | `/`            |
-| `routes/sitemap.xml/index.ts` | `/sitemap.xml` |
+```sh
+npm install
+npm run dev
+npm run check
+npm run fix
+npm test
+npm run build
+npm run update   # チャートデータを最新に更新
+```
 
 ## データ
 
-チャートデータは `src/data/chart.csv` に保存しています。GitHub Actions（`.github/workflows/update-chart.yaml`）が毎月 `npm run update` で最新データを追記し、デプロイします。
+チャートデータは `app/data/chart.csv` に保存しています。GitHub Actions（`.github/workflows/update-chart.yaml`）が毎月 `npm run update` で最新データを追記し、デプロイします。
 
 ACWI のチャートデータ : [End of day index data search](https://www.msci.com/end-of-day-data-search)
 

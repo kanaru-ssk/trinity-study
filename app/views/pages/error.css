@@ -1,0 +1,11 @@
+@scope (.error-page) {
+  :scope {
+    max-width: 64rem;
+    margin-inline: auto;
+    padding: 5rem 1rem;
+  }
+  h1 {
+    font-size: 40px;
+    font-weight: 700;
+  }
+}

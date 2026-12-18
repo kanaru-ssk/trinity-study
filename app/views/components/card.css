@@ -1,0 +1,31 @@
+@scope (.card) {
+  :scope {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--foreground);
+  }
+  .header {
+    display: grid;
+    gap: 0.5rem;
+    padding-inline: 1.5rem;
+  }
+  .title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.27;
+    letter-spacing: -0.25px;
+  }
+  .description {
+    color: var(--ink-muted);
+    font-size: 15px;
+    line-height: 1.33;
+  }
+  .content {
+    padding-inline: 1.5rem;
+  }
+}

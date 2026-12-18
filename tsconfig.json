@@ -1,17 +1,26 @@
 {
-	"compilerOptions": {
-		"target": "es2024",
-		"lib": ["es2024"],
-		"module": "preserve",
-		"moduleResolution": "bundler",
-		"types": ["vite/client", "node"],
-		"strict": true,
-		"noEmit": true,
-		"isolatedModules": true,
-		"skipLibCheck": true,
-		"allowImportingTsExtensions": true,
-		"jsx": "react-jsx",
-		"jsxImportSource": "hono/jsx"
-	},
-	"include": ["src", "scripts", "cloudflare.config.ts", ".cloudflare/types"]
+  "compilerOptions": {
+    "target": "es2024",
+    "lib": ["es2024"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "types": ["vite/client", "@cloudflare/vitest-plugin/types"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "hono/jsx"
+  },
+  "include": [
+    "app",
+    "test",
+    "scripts",
+    "cloudflare.config.ts",
+    "vite.config.ts",
+    "vitest.config.ts",
+    ".cloudflare/types"
+  ]
 }
