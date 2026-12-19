@@ -13,6 +13,16 @@ const app = new Hono<AppEnv>();
 // Google Tag Manager・AdSense の外部スクリプトを読み込むため、CSP は付けない
 app.use(secureHeaders());
 app.use(csrf());
+app.use(async (c, next) => {
+  const ip = c.req.header("CF-Connecting-IP");
+  if (ip) {
+    const { success } = await c.env.RATE_LIMITER.limit({ key: ip });
+    if (!success) {
+      throw new HTTPException(429);
+    }
+  }
+  await next();
+});
 app.use(trimTrailingSlash({ alwaysRedirect: true }));
 
 app.get("/", homeHandler);

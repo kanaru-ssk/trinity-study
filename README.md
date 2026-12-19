@@ -59,4 +59,4 @@ ACWI のチャートデータ : [End of day index data search](https://www.msci.
 
 ## デプロイ
 
-`main` への push で `.github/workflows/deploy.yaml` が Cloudflare Workers にデプロイします。Actions の Preview を手動で実行すると、ブランチ名で Preview にデプロイされます。リポジトリの Secrets に `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` を設定してください。
+`main` への push で `.github/workflows/deploy.yaml` が Cloudflare Workers にデプロイします。Pull Request を開く・更新すると `pr-<number>.preview.trinity-study.kanaru.jp` に Preview がデプロイされ、閉じる・マージすると Preview は削除されます。リポジトリの Secrets に `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` を設定してください。
