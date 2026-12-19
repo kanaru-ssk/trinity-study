@@ -1,13 +1,10 @@
 import { z } from "zod";
 
-// Exchange Rate API から指定日のドル円レートをフェッチ
-export const fetchExchangeRate = async (date: string, apiKey: string): Promise<number | null> => {
-  // 無料プランはHTTPSに非対応のためHTTPを使用
-  const endpoint = "http://api.exchangeratesapi.io/v1";
-  const accessKey = `access_key=${apiKey}`;
-  const symbols = "symbols=JPY,USD";
+// Frankfurter API から指定日のドル円レートをフェッチ（休日は直前の営業日のレートが返る）
+export const fetchExchangeRate = async (date: string): Promise<number | null> => {
+  const endpoint = "https://api.frankfurter.dev/v1";
 
-  const res = await fetch(`${endpoint}/${date}?${accessKey}&${symbols}`);
+  const res = await fetch(`${endpoint}/${date}?base=USD&symbols=JPY`);
   if (!res.ok) {
     console.error(`${res.status}: ${res.statusText}`);
     return null;
@@ -19,16 +16,13 @@ export const fetchExchangeRate = async (date: string, apiKey: string): Promise<n
     return null;
   }
 
-  return parsed.data.rates.JPY / parsed.data.rates.USD;
+  return parsed.data.rates.JPY;
 };
 
 const exchangeRatesResponseSchema = z.object({
-  success: z.boolean(),
-  timestamp: z.number(),
-  base: z.string(),
+  base: z.literal("USD"),
   date: z.string(),
   rates: z.object({
     JPY: z.number(),
-    USD: z.number(),
   }),
 });

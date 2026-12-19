@@ -10,7 +10,7 @@
     "check": "cf workers types && vp check",
     "fix": "cf workers types && vp check --fix",
     "test": "vp test run",
-    "update": "node --env-file-if-exists=.env scripts/update-chart.ts"
+    "update": "node scripts/update-chart.ts"
   },
   "dependencies": {
     "hono": "^5.0.3",

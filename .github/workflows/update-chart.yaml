@@ -35,8 +35,6 @@ jobs:
         run: npm ci
       - name: Update
         run: npm run update
-        env:
-          EXCHANGE_RATE_API_KEY: ${{ secrets.EXCHANGE_RATE_API_KEY }}
       # PR の CI が通ると自動でマージされ、main への push で deploy.yaml がデプロイする
       - name: Create Pull Request
         env:

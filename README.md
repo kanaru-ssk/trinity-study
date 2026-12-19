@@ -51,11 +51,7 @@ npm run update   # チャートデータを最新に更新
 
 ACWI のチャートデータ : [End of day index data search](https://www.msci.com/end-of-day-data-search)
 
-ドル円為替データ : [exchangerates API](https://exchangeratesapi.io/)
-
-## 環境変数
-
-- `EXCHANGE_RATE_API_KEY`: exchangerates API の認証キー（`npm run update` でのみ使用）。ローカルでは `.env` に記載します。
+ドル円為替データ : [Frankfurter](https://frankfurter.dev/)
 
 ## デプロイ
 
