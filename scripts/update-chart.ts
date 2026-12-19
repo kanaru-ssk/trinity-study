@@ -18,7 +18,7 @@ await (async () => {
   const lastDataDate = chart[chart.length - 1].date;
 
   const newChart = await fetchAcwiChart(new Date(lastDataDate));
-  if (!newChart) {
+  if (newChart.length === 0) {
     console.log("there is no new chart data");
     return;
   }
