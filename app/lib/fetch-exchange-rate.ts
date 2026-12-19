@@ -1,28 +1,27 @@
 import { z } from "zod";
 
-// Frankfurter API から指定日のドル円レートをフェッチ（休日は直前の営業日のレートが返る）
+// Frankfurter API から指定日のドル円レートをフェッチ（その日のデータがなければ直近14日以内のレートが返る）
 export const fetchExchangeRate = async (date: string): Promise<number | null> => {
-  const endpoint = "https://api.frankfurter.dev/v1";
+  const endpoint = "https://api.frankfurter.dev/v2";
 
-  const res = await fetch(`${endpoint}/${date}?base=USD&symbols=JPY`);
+  const res = await fetch(`${endpoint}/rate/USD/JPY?date=${date}`);
   if (!res.ok) {
     console.error(`${res.status}: ${res.statusText}`);
     return null;
   }
 
-  const parsed = exchangeRatesResponseSchema.safeParse(await res.json());
+  const parsed = exchangeRateResponseSchema.safeParse(await res.json());
   if (!parsed.success) {
     console.error(parsed.error);
     return null;
   }
 
-  return parsed.data.rates.JPY;
+  return parsed.data.rate;
 };
 
-const exchangeRatesResponseSchema = z.object({
-  base: z.literal("USD"),
+const exchangeRateResponseSchema = z.object({
   date: z.string(),
-  rates: z.object({
-    JPY: z.number(),
-  }),
+  base: z.literal("USD"),
+  quote: z.literal("JPY"),
+  rate: z.number(),
 });
