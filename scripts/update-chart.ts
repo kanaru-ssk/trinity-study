@@ -5,9 +5,6 @@ import { fetchExchangeRate } from "../app/lib/fetch-exchange-rate.ts";
 import { parseCsvToCart } from "../app/lib/parse-csv-to-cart.ts";
 import type { Chart } from "../app/schemas/chart.ts";
 
-const apiKey = process.env.EXCHANGE_RATE_API_KEY;
-if (!apiKey) throw new Error("EXCHANGE_RATE_API_KEY is not set");
-
 await (async () => {
   // CSVからチャートデータ取得
   const filePath = path.join(process.cwd(), "app", "data", "chart.csv");
@@ -21,14 +18,14 @@ await (async () => {
   const lastDataDate = chart[chart.length - 1].date;
 
   const newChart = await fetchAcwiChart(new Date(lastDataDate));
-  if (!newChart) {
+  if (newChart.length === 0) {
     console.log("there is no new chart data");
     return;
   }
 
   const newChartWithJpy: Chart = [];
   for (const data of newChart) {
-    const jpyPerUsd = await fetchExchangeRate(data.date, apiKey);
+    const jpyPerUsd = await fetchExchangeRate(data.date);
     if (!jpyPerUsd) continue;
 
     newChartWithJpy.push({

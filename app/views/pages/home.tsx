@@ -253,8 +253,8 @@ function DataSourceSection() {
           </dd>
           <dt>ドル円為替データ</dt>
           <dd>
-            <a href="https://exchangeratesapi.io/" target="_blank" rel="noreferrer">
-              exchangerates API
+            <a href="https://frankfurter.dev/" target="_blank" rel="noreferrer">
+              Frankfurter
             </a>
           </dd>
         </dl>

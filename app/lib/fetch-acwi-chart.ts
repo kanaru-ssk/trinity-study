@@ -1,20 +1,22 @@
 import z from "zod";
 import type { ChartData } from "../schemas/chart.ts";
 
-// MSCI API から最新のACWIチャートデータをフェッチ
+// MSCI API から最新のACWIチャートデータをフェッチ（新しいデータがなければ空配列を返す）
 export const fetchAcwiChart = async (
   lastDataDate: Date,
-): Promise<Omit<ChartData, "priceJpy" | "jpyPerUsd">[] | null> => {
+): Promise<Omit<ChartData, "priceJpy" | "jpyPerUsd">[]> => {
   const cloneLastDataDate = new Date(lastDataDate);
-  cloneLastDataDate.setDate(cloneLastDataDate.getDate() + 1);
+  cloneLastDataDate.setUTCDate(cloneLastDataDate.getUTCDate() + 1);
   const lastDataDateStr = toNoBreakStr(cloneLastDataDate);
-  const latestWeekDayStr = toNoBreakStr(getNextWeekDay(new Date()));
+  // 未来の日付を指定すると MSCI API がエラーを返すため、今日までを指定
+  const todayStr = toNoBreakStr(new Date());
+  if (lastDataDateStr > todayStr) return [];
 
   const endpoint = "https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph";
   const currencySymbol = "currency_symbol=USD";
   const indexVariant = "index_variant=STRD";
   const startDate = `start_date=${lastDataDateStr}`;
-  const endDate = `end_date=${latestWeekDayStr}`;
+  const endDate = `end_date=${todayStr}`;
   const dataFrequency = "data_frequency=END_OF_MONTH";
   const indexCodes = "index_codes=892400";
 
@@ -22,14 +24,14 @@ export const fetchAcwiChart = async (
     `${endpoint}?${currencySymbol}&${indexVariant}&${startDate}&${endDate}&${dataFrequency}&${indexCodes}`,
   );
   if (!res.ok) {
-    console.error(`${res.status}: ${res.statusText}`);
-    return null;
+    throw new Error(`MSCI API: ${res.status} ${res.statusText}`);
   }
 
-  const parsed = msciResponseSchema.safeParse(await res.json());
+  // エラー時もステータスコードは200で、本文に error_message が入る
+  const json = await res.json();
+  const parsed = msciResponseSchema.safeParse(json);
   if (!parsed.success) {
-    console.error(parsed.error);
-    return null;
+    throw new Error(`MSCI API: ${JSON.stringify(json)}`, { cause: parsed.error });
   }
 
   return parsed.data.indexes.INDEX_LEVELS.map((level) => {
@@ -55,11 +57,11 @@ const msciResponseSchema = z.object({
   }),
 });
 
-// 2023-11-05 -> "20231105"
+// 2023-11-05 -> "20231105"（UTC）
 const toNoBreakStr = (date: Date) => {
-  const year = String(date.getFullYear());
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
+  const year = String(date.getUTCFullYear());
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(date.getUTCDate()).padStart(2, "0");
 
   return `${year}${month}${day}`;
 };
@@ -71,15 +73,4 @@ const format = (dateNumber: number) => {
   const month = noBreakStr.slice(4, 6);
   const day = noBreakStr.slice(6);
   return `${year}-${month}-${day}`;
-};
-
-// 土日の時は次の月曜日を返す
-const getNextWeekDay = (date: Date) => {
-  const nextWeekDay = new Date(date);
-  const day = date.getDay();
-
-  if (day === 0) nextWeekDay.setDate(date.getDate() + 1);
-  if (day === 6) nextWeekDay.setDate(date.getDate() + 2);
-
-  return nextWeekDay;
 };
