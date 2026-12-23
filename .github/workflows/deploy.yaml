@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  # GITHUB_TOKEN による auto-merge では push が発火しないため、未デプロイのコミットを毎日拾う
+  schedule:
+    - cron: "43 0 * * *" # 毎日 09:43 JST (Dependabot の更新後)
 
 permissions:
   contents: read
@@ -13,7 +16,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      needed: ${{ steps.check.outputs.needed }}
+    steps:
+      # 定期実行では、同じコミットの Deploy が成功済みならスキップする
+      - id: check
+        run: |
+          needed=true
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yaml/runs?head_sha=$GITHUB_SHA&status=success" --jq .total_count)
+            if [ "$count" -gt 0 ]; then needed=false; fi
+          fi
+          echo "needed=$needed" | tee -a "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   test:
+    needs: check
+    if: needs.check.outputs.needed == 'true'
     uses: ./.github/workflows/test.yaml
 
   deploy:
