@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
-import { describe, expect, it } from "vitest";
-import app from "../app/index.ts";
+import { describe, expect, it } from "vite-plus/test";
+import app from "./app.ts";
 
 const request = (path: string, init?: RequestInit) => app.request(path, init, env);
 

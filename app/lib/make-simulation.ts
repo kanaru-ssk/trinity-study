@@ -41,8 +41,8 @@ const simulate = (
     amountRemaining -= withdrawalRate;
 
     for (let pi = 1; pi < payoutPeriod; pi++) {
-      const prePrice = chart[i + 12 * (pi - 1)].priceJpy; // 1年前の基準価格
-      const price = chart[i + 12 * pi].priceJpy; // 当月の基準価格
+      const prePrice = chart[i + 12 * (pi - 1)]!.priceJpy; // 1年前の基準価格
+      const price = chart[i + 12 * pi]!.priceJpy; // 当月の基準価格
       const PercentageChange = price / prePrice; // 騰落率
 
       // 資産残高に騰落率を掛ける

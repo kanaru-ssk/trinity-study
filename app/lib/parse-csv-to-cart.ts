@@ -3,7 +3,7 @@ import type { Result } from "./result.ts";
 
 export function parseCsvToCart(csv: string): Result<Chart, string> {
   const [headerLine, ...lines] = csv.trim().split("\n");
-  const headers = headerLine.split(",");
+  const headers = headerLine!.split(",");
 
   const rows = lines
     .map((line) => line.split(","))

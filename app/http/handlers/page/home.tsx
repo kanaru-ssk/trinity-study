@@ -1,9 +1,9 @@
-import csv from "../data/chart.csv?raw";
-import { defineHandler } from "../factory.ts";
-import { formatDate } from "../lib/date.ts";
-import { makeSimulation } from "../lib/make-simulation.ts";
-import { parseCsvToCart } from "../lib/parse-csv-to-cart.ts";
-import { HomePage } from "../views/pages/home.tsx";
+import csv from "../../../data/chart.csv?raw";
+import { defineHandler } from "../../factory.ts";
+import { formatDate } from "../../../lib/date.ts";
+import { makeSimulation } from "../../../lib/make-simulation.ts";
+import { parseCsvToCart } from "../../../lib/parse-csv-to-cart.ts";
+import { HomePage } from "../../views/pages/home.tsx";
 
 const withdrawalRates = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 

@@ -6,10 +6,9 @@
     "dev": "cf dev",
     "build": "cf build",
     "deploy": "cf deploy",
-    "types": "cf workers types",
     "check": "cf workers types && vp check",
     "fix": "cf workers types && vp check --fix",
-    "test": "vp test run",
+    "test": "cf workers types && vp test run",
     "update": "node scripts/update-chart.ts"
   },
   "dependencies": {

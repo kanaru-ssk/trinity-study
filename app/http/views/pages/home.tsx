@@ -1,5 +1,5 @@
-import type { Chart } from "../../schemas/chart.ts";
-import type { SimulationMeta } from "../../lib/simulation.ts";
+import type { Chart } from "../../../schemas/chart.ts";
+import type { SimulationMeta } from "../../../lib/simulation.ts";
 import { AcwiChart } from "../components/acwi-chart.tsx";
 import { Card } from "../components/card.tsx";
 import { SimulationTable } from "../components/simulation-table.tsx";
