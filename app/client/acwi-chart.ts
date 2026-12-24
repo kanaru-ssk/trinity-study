@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 /// <reference lib="dom.iterable" />
 // views/components/acwi-chart.tsx のホバー時にツールチップを表示する
-import type { AcwiChartData } from "../views/components/acwi-chart.tsx";
+import type { AcwiChartData } from "../http/views/components/acwi-chart.tsx";
 
 const formatNumber = (value: number) => value.toLocaleString("ja-JP", { maximumFractionDigits: 2 });
 
@@ -22,7 +22,7 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-acwi-chart]")) 
     const rect = plot.getBoundingClientRect();
     const ratio = Math.min(Math.max((event.clientX - rect.left) / rect.width, 0), 1);
     const index = Math.round(ratio * (points.length - 1));
-    const [day, usd, jpy, rate] = points[index];
+    const [day, usd, jpy, rate] = points[index]!;
     const left = (index / (points.length - 1)) * 100;
     const tops = [usd / maxLeft, jpy / maxLeft, rate / maxRight].map((v) => (1 - v) * 100);
 

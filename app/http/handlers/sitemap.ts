@@ -1,5 +1,5 @@
 import { defineHandler } from "../factory.ts";
-import { BASE_URL } from "../lib/constants.ts";
+import { BASE_URL } from "../../lib/constants.ts";
 
 export const sitemapHandler = defineHandler((c) => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

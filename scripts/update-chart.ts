@@ -15,7 +15,7 @@ await (async () => {
     throw new Error(parsed.error);
   }
   const chart = parsed.data;
-  const lastDataDate = chart[chart.length - 1].date;
+  const lastDataDate = chart.at(-1)!.date;
 
   const newChart = await fetchAcwiChart(new Date(lastDataDate));
   if (newChart.length === 0) {

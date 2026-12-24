@@ -1,5 +1,5 @@
-import { niceTicks } from "../../lib/nice-ticks.ts";
-import type { Chart } from "../../schemas/chart.ts";
+import { niceTicks } from "../../../lib/nice-ticks.ts";
+import type { Chart } from "../../../schemas/chart.ts";
 
 /** クライアントのツールチップに渡すデータ。[日付, ドル建て, 円建て, JPY/USD] */
 export type AcwiChartPoint = [string, number, number, number];
@@ -30,14 +30,14 @@ export function AcwiChart({ chart }: AcwiChartProps) {
   const points: AcwiChartPoint[] = chart.map((data) => [
     data.date,
     round(data.priceUsd),
-    round((data.priceJpy * chart[0].priceUsd) / chart[0].priceJpy),
+    round((data.priceJpy * chart[0]!.priceUsd) / chart[0]!.priceJpy),
     round(data.jpyPerUsd),
   ]);
 
   const leftTicks = niceTicks(Math.max(...points.flatMap(([, usd, jpy]) => [usd, jpy])));
   const rightTicks = niceTicks(Math.max(...points.map(([, , , rate]) => rate)));
-  const maxLeft = leftTicks[leftTicks.length - 1];
-  const maxRight = rightTicks[rightTicks.length - 1];
+  const maxLeft = leftTicks.at(-1)!;
+  const maxRight = rightTicks.at(-1)!;
 
   const x = (i: number) => (i / (points.length - 1)) * SIZE;
   const yLeft = (v: number) => SIZE - (v / maxLeft) * SIZE;

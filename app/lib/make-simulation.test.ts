@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
-import type { Chart } from "../app/schemas/chart.ts";
-import { makeSimulation } from "../app/lib/make-simulation.ts";
+import { describe, expect, it } from "vite-plus/test";
+import type { Chart } from "../schemas/chart.ts";
+import { makeSimulation } from "./make-simulation.ts";
 
 // 毎月 rate 倍になるチャートを作る
 const makeChart = (months: number, rate: number): Chart =>

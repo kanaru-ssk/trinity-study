@@ -1,4 +1,4 @@
-import type { SimulationMeta } from "../../lib/simulation.ts";
+import type { SimulationMeta } from "../../../lib/simulation.ts";
 
 type Props = {
   withdrawalRates: number[];

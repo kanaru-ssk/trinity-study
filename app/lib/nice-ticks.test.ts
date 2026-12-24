@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { niceTicks } from "../app/lib/nice-ticks.ts";
+import { describe, expect, it } from "vite-plus/test";
+import { niceTicks } from "./nice-ticks.ts";
 
 describe("niceTicks", () => {
   it.each([

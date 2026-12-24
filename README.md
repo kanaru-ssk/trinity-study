@@ -18,17 +18,21 @@ MSCI ACWI を日本円建てで取崩すシミュレーションを掲載する�
 
 ```
 app/
-├── index.ts          # all routes and middlewares
-├── handlers/
-├── schemas/          # zod schemas
-├── lib/
+├── index.ts              # Worker entry point
+├── http/
+│   ├── app.ts            # all routes and middlewares
+│   ├── factory.ts        # Env type and handler / middleware factories
+│   ├── handlers/         # one endpoint per file; pages go in page/
+│   ├── middleware/
+│   └── views/
+│       ├── layout.tsx
+│       ├── global.css    # design tokens, element styles and @imports of all CSS
+│       ├── components/
+│       └── pages/
+├── client/               # browser scripts
 ├── data/chart.csv
-├── client/           # browser scripts
-└── views/
-    ├── layout.tsx
-    ├── global.css    # design tokens, element styles and @imports of all CSS
-    ├── components/
-    └── pages/
+├── lib/
+└── schemas/              # zod schemas
 ```
 
 ## development

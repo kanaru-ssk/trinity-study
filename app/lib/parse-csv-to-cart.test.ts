@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { parseCsvToCart } from "../app/lib/parse-csv-to-cart.ts";
+import { describe, expect, it } from "vite-plus/test";
+import { parseCsvToCart } from "./parse-csv-to-cart.ts";
 
 describe("parseCsvToCart", () => {
   it("CSV をチャートデータに変換する", () => {
