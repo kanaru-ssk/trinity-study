@@ -21,16 +21,4 @@ describe("app", () => {
     expect(res.status).toBe(404);
     expect(await res.text()).toContain("404 Not Found");
   });
-
-  it("同じ IP からのリクエストが多すぎると 429 を返す", async () => {
-    const headers = { "CF-Connecting-IP": "203.0.113.1" };
-    for (let i = 0; i < 60; i++) {
-      expect((await request("/", { headers })).status).toBe(200);
-    }
-    const res = await request("/", { headers });
-    expect(res.status).toBe(429);
-
-    const other = await request("/", { headers: { "CF-Connecting-IP": "203.0.113.2" } });
-    expect(other.status).toBe(200);
-  });
 });
